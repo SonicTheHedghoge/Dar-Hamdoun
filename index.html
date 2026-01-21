@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dar Hamdoun | Sanctuary in Kelibia</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'stone-base': '#F5F5F0',   /* Warm, Organic Background */
+                        'olive-dark': '#2C3E2E',   /* Deep Nature Green */
+                        'clay': '#C27B5E',         /* Terracotta Accent */
+                        'sand': '#E5DED0',         /* Secondary Background */
+                        'charcoal': '#1A1A1A'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'], /* Editorial/Luxury */
+                        sans: ['"Inter"', 'sans-serif']           /* Clean/Modern */
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+
+    <style>
+        /* BASE & RESET */
+        body { background-color: #F5F5F0; color: #1A1A1A; overflow-x: hidden; }
+        
+        /* PRELOADER STYLES */
+        #preloader {
+            position: fixed; inset: 0; background: #2C3E2E; z-index: 9999;
+            display: flex; align-items: center; justify-content: center;
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        #preloader.loaded { transform: translateY(-100%); }
+        
+        .loader-text { overflow: hidden; }
+        .loader-text span { display: block; animation: slideUp 0.8s ease forwards; transform: translateY(100%); }
+        
+        @keyframes slideUp { to { transform: translateY(0); } }
+
+        /* IMAGES */
+        .reveal-img { clip-path: inset(0 100% 0 0); transition: clip-path 1.2s ease-out; }
+        .reveal-img.active { clip-path: inset(0 0 0 0); }
+        
+        /* UTILS */
+        .glass-nav { background: rgba(245, 245, 240, 0.8); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="antialiased font-sans selection:bg-olive-dark selection:text-white">
+
+    <div id="preloader">
+        <div class="text-center">
+            <div class="loader-text mb-2">
+                <span class="font-serif text-4xl md:text-6xl text-stone-base italic">Dar Hamdoun</span>
+            </div>
+            <div class="h-[1px] w-24 bg-stone-base/30 mx-auto mt-4">
+                <div id="loader-line" class="h-full bg-stone-base w-0 transition-all duration-[2s] ease-out"></div>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://wa.me/21600000000" class="fixed bottom-8 right-8 z-40 bg-olive-dark text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform duration-300 group">
+        <i class="fa-brands fa-whatsapp text-2xl group-hover:rotate-12 transition-transform"></i>
+    </a>
+
+    <nav class="fixed top-0 w-full z-30 transition-all duration-300 py-6" id="navbar">
+        <div class="max-w-[90%] mx-auto flex justify-between items-center">
+            <a href="#" class="font-serif text-2xl font-semibold text-olive-dark tracking-tight">DAR<span class="italic text-clay">H.</span></a>
+            
+            <div class="hidden md:flex gap-12 text-xs font-medium uppercase tracking-widest text-olive-dark/80">
+                <a href="#about" class="hover:text-clay transition-colors">Le Lieu</a>
+                <a href="#rooms" class="hover:text-clay transition-colors">Suites</a>
+                <a href="#experience" class="hover:text-clay transition-colors">Expérience</a>
+                <a href="#contact" class="hover:text-clay transition-colors">Réserver</a>
+            </div>
+
+            <button class="md:hidden text-olive-dark text-2xl" id="menu-btn">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+    </nav>
+    
+    <div id="mobile-menu" class="fixed inset-0 bg-stone-base z-20 transform translate-x-full transition-transform duration-500 flex flex-col justify-center items-center gap-8">
+        <button id="close-menu" class="absolute top-8 right-8 text-2xl text-olive-dark"><i class="fa-solid fa-xmark"></i></button>
+        <a href="#about" class="font-serif text-4xl text-olive-dark hover:italic hover:text-clay transition-all mobile-link">Le Lieu</a>
+        <a href="#rooms" class="font-serif text-4xl text-olive-dark hover:italic hover:text-clay transition-all mobile-link">Suites</a>
+        <a href="#contact" class="font-serif text-4xl text-olive-dark hover:italic hover:text-clay transition-all mobile-link">Contact</a>
+    </div>
+
+    <main>
+       <header class="relative min-h-screen flex items-center justify-center px-6 pt-20">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 w-full max-w-[95%] items-center">
+                <div class="md:col-span-4 order-2 md:order-1 relative z-10">
+                    <span class="text-clay text-xs font-bold uppercase tracking-[0.3em] block mb-6 animate-up opacity-0">Kelibia, Tunisie</span>
+                    <h1 class="font-serif text-6xl md:text-8xl text-olive-dark leading-[0.9] mb-8 animate-up opacity-0">
+                        Slow <br><span class="italic font-light ml-8">Living.</span>
+                    </h1>
+                    <p class="text-charcoal/70 max-w-sm text-sm leading-relaxed mb-10 animate-up opacity-0">
+                        Une échappée belle au cœur de Hammam Ghezaz. Architecture brute, lumière douce et hospitalité sincère.
+                    </p>
+                    <div class="animate-up opacity-0">
+                        <a href="#rooms" class="inline-flex items-center gap-4 text-xs font-bold uppercase tracking-widest text-olive-dark hover:gap-6 transition-all group">
+                            Découvrir <span class="h-[1px] w-12 bg-olive-dark group-hover:w-20 transition-all"></span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-8 order-1 md:order-2 h-[60vh] md:h-[85vh] relative overflow-hidden rounded-sm bg-stone-300">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2670&auto=format&fit=crop" 
+                         alt="Interior Design" class="w-full h-full object-cover object-center parallax-img scale-110">
+                </div>
+            </div>
+        </header>
+
+        <section id="about" class="py-32 px-6">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+                <div class="relative reveal-trigger">
+                    <div class="aspect-[3/4] overflow-hidden rounded-sm reveal-img">
+                        <img src="https://images.unsplash.com/photo-1544078751-58fee2d8a03b?q=80&w=2670&auto=format&fit=crop" 
+                             class="w-full h-full object-cover" alt="Patio">
+                    </div>
+                    <div class="absolute -bottom-10 -right-10 bg-sand p-8 rounded-full shadow-lg hidden md:block">
+                        <div class="text-center">
+                            <span class="block font-serif text-3xl text-olive-dark">100%</span>
+                            <span class="text-[10px] uppercase tracking-widest text-charcoal">Authentique</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal-text opacity-0 translate-y-8">
+                    <h2 class="font-serif text-4xl md:text-5xl text-olive-dark mb-8 leading-tight">
+                        L'âme d'une maison <br> <span class="italic text-clay">méditerranéenne.</span>
+                    </h2>
+                    <p class="text-charcoal/60 mb-6 font-light leading-relaxed">
+                        Dar Hamdoun n'est pas un hôtel. C'est une promesse de sérénité. Nichée entre les plages de sable blanc de Kelibia et les oliveraies, notre maison célèbre l'artisanat tunisien.
+                    </p>
+                    <p class="text-charcoal/60 mb-10 font-light leading-relaxed">
+                        Mme Hamida veille à chaque détail, du petit-déjeuner fait maison aux draps de lin frais, pour que vous vous sentiez non pas comme un client, mais comme un invité d'honneur.
+                    </p>
+                    <ul class="grid grid-cols-2 gap-4 text-sm font-medium text-olive-dark">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-clay text-xs"></i> Patio Andalou</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-clay text-xs"></i> Plage à 5 min</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-clay text-xs"></i> Table d'Hôtes</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-clay text-xs"></i> Wi-Fi Fibre</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="rooms" class="py-32 bg-olive-dark text-stone-base">
+            <div class="px-6 mb-16 flex flex-col md:flex-row justify-between items-end max-w-[95%] mx-auto">
+                <div>
+                    <span class="text-clay text-xs font-bold uppercase tracking-[0.3em] block mb-2">Hébergement</span>
+                    <h2 class="font-serif text-4xl md:text-6xl">Nos Suites</h2>
+                </div>
+                <div class="hidden md:block">
+                    <span class="text-xs uppercase tracking-widest opacity-50">Swipe / Scroll</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-8 px-6 overflow-x-auto pb-12 snap-x max-w-[95%] mx-auto no-scrollbar">
+                
+                <div class="min-w-full md:min-w-[400px] group cursor-pointer snap-center">
+                    <div class="aspect-[3/4] overflow-hidden rounded-sm mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=2532&auto=format&fit=crop" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Suite 1">
+                    </div>
+                    <div class="flex justify-between items-start border-t border-white/10 pt-4">
+                        <div>
+                            <h3 class="font-serif text-2xl mb-1 group-hover:text-clay transition-colors">Suite Jasmin</h3>
+                            <p class="text-xs text-white/50 uppercase tracking-widest">Rez-de-chaussée • Vue Patio</p>
+                        </div>
+                        <span class="font-serif italic text-xl">250 DT</span>
+                    </div>
+                </div>
+
+                <div class="min-w-full md:min-w-[400px] group cursor-pointer snap-center">
+                    <div class="aspect-[3/4] overflow-hidden rounded-sm mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?q=80&w=2670&auto=format&fit=crop" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Suite 2">
+                    </div>
+                    <div class="flex justify-between items-start border-t border-white/10 pt-4">
+                        <div>
+                            <h3 class="font-serif text-2xl mb-1 group-hover:text-clay transition-colors">Suite Zellige</h3>
+                            <p class="text-xs text-white/50 uppercase tracking-widest">Étage • Terrasse Privée</p>
+                        </div>
+                        <span class="font-serif italic text-xl">300 DT</span>
+                    </div>
+                </div>
+
+                <div class="min-w-full md:min-w-[400px] group cursor-pointer snap-center">
+                    <div class="aspect-[3/4] overflow-hidden rounded-sm mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?q=80&w=2670&auto=format&fit=crop" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Suite 3">
+                    </div>
+                    <div class="flex justify-between items-start border-t border-white/10 pt-4">
+                        <div>
+                            <h3 class="font-serif text-2xl mb-1 group-hover:text-clay transition-colors">Chambre Ambre</h3>
+                            <p class="text-xs text-white/50 uppercase tracking-widest">Minimaliste • Cozy</p>
+                        </div>
+                        <span class="font-serif italic text-xl">180 DT</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="experience" class="py-32 px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-sand p-10 rounded-sm text-center hover:-translate-y-2 transition-transform duration-500">
+                        <i class="fa-solid fa-wheat-awn text-3xl text-clay mb-6"></i>
+                        <h3 class="font-serif text-2xl text-olive-dark mb-4">Table d'Hôtes</h3>
+                        <p class="text-sm text-charcoal/70 leading-relaxed">Cuscus au poisson, Brik frais, et produits du marché local préparés avec amour.</p>
+                    </div>
+                    <div class="bg-sand p-10 rounded-sm text-center hover:-translate-y-2 transition-transform duration-500">
+                        <i class="fa-solid fa-sun text-3xl text-clay mb-6"></i>
+                        <h3 class="font-serif text-2xl text-olive-dark mb-4">Plages de Rêve</h3>
+                        <p class="text-sm text-charcoal/70 leading-relaxed">Accès rapide à la plage d'El Mansoura, classée parmi les plus belles du monde.</p>
+                    </div>
+                    <div class="bg-sand p-10 rounded-sm text-center hover:-translate-y-2 transition-transform duration-500">
+                        <i class="fa-solid fa-moon text-3xl text-clay mb-6"></i>
+                        <h3 class="font-serif text-2xl text-olive-dark mb-4">Soirées Calmes</h3>
+                        <p class="text-sm text-charcoal/70 leading-relaxed">Profitez du ciel étoilé depuis notre rooftop aménagé pour la détente absolue.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="h-[80vh] bg-stone-200 relative flex items-center justify-center overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1542382257-80dedb725088?q=80&w=2576&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-20 grayscale" alt="Texture">
+            
+            <div class="relative z-10 text-center max-w-2xl px-6">
+                <h2 class="font-serif text-5xl md:text-7xl text-olive-dark mb-8">Votre clé est prête.</h2>
+                <p class="text-charcoal/60 mb-10">Réservez directement pour bénéficier des meilleurs tarifs et d'un accueil personnalisé.</p>
+                
+                <div class="flex flex-col md:flex-row gap-4 justify-center">
+                    <a href="https://www.facebook.com/Maison.hamdoun" target="_blank" class="bg-olive-dark text-white px-8 py-4 uppercase text-xs font-bold tracking-widest hover:bg-clay transition-colors duration-300">
+                        Contacter sur Facebook
+                    </a>
+                    <a href="https://www.instagram.com/dar_hamdoun/" target="_blank" class="border border-olive-dark text-olive-dark px-8 py-4 uppercase text-xs font-bold tracking-widest hover:bg-olive-dark hover:text-white transition-colors duration-300">
+                        Voir le Feed Instagram
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-white py-12 text-center border-t border-gray-100">
+            <span class="font-serif text-xl text-olive-dark block mb-2">Dar Hamdoun</span>
+            <p class="text-[10px] uppercase tracking-widest text-gray-400">© 2026 Hammam El Ghezaz • Designed by Tech Cool</p>
+        </footer>
+    </main>
+
+    <script>
+        // --- 1. BULLETPROOF LOADER LOGIC ---
+        // This runs immediately to ensure the loader line animates
+        document.getElementById('loader-line').style.width = '100%';
+
+        const preloader = document.getElementById('preloader');
+        
+        function removeLoader() {
+            if (!preloader.classList.contains('loaded')) {
+                preloader.classList.add('loaded');
+                // Allow scroll again
+                document.body.style.overflowY = 'auto';
+            }
+        }
+
+        // A. Normal Load
+        window.addEventListener('load', () => {
+            setTimeout(removeLoader, 800); // Small delay for visual elegance
+        });
+
+        // B. Failsafe (If window.load hangs for any reason, kill loader after 3.5s)
+        setTimeout(() => {
+            console.log("Failsafe trigger: Removing loader");
+            removeLoader();
+        }, 3500);
+
+
+        // --- 2. MENU TOGGLE ---
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const links = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            const isOpen = mobileMenu.classList.contains('translate-x-0');
+            if (isOpen) {
+                mobileMenu.classList.remove('translate-x-0');
+                mobileMenu.classList.add('translate-x-full');
+            } else {
+                mobileMenu.classList.remove('translate-x-full');
+                mobileMenu.classList.add('translate-x-0');
+            }
+        }
+
+        if(menuBtn) menuBtn.addEventListener('click', toggleMenu);
+        if(closeBtn) closeBtn.addEventListener('click', toggleMenu);
+        links.forEach(l => l.addEventListener('click', toggleMenu));
+
+
+        // --- 3. ANIMATIONS & SCROLL ---
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // Lenis Smooth Scroll
+            if (typeof Lenis !== 'undefined') {
+                const lenis = new Lenis({
+                    duration: 1.2,
+                    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                    smooth: true,
+                });
+                function raf(time) {
+                    lenis.raf(time);
+                    requestAnimationFrame(raf);
+                }
+                requestAnimationFrame(raf);
+            }
+
+            // GSAP Animations
+            if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                gsap.registerPlugin(ScrollTrigger);
+
+                // Navbar Blur on Scroll
+                window.addEventListener('scroll', () => {
+                    const nav = document.getElementById('navbar');
+                    if(window.scrollY > 50) {
+                        nav.classList.add('glass-nav', 'py-4', 'shadow-sm');
+                        nav.classList.remove('py-6');
+                    } else {
+                        nav.classList.remove('glass-nav', 'py-4', 'shadow-sm');
+                        nav.classList.add('py-6');
+                    }
+                });
+
+                // Hero Text Stagger
+                gsap.to(".animate-up", {
+                    y: 0,
+                    opacity: 1,
+                    duration: 1,
+                    stagger: 0.2,
+                    delay: 1, // Wait for loader
+                    ease: "power3.out"
+                });
+
+                // Parallax Images
+                gsap.utils.toArray(".parallax-img").forEach(img => {
+                    gsap.to(img, {
+                        yPercent: 20,
+                        ease: "none",
+                        scrollTrigger: {
+                            trigger: img.parentElement,
+                            start: "top bottom",
+                            end: "bottom top",
+                            scrub: true
+                        }
+                    });
+                });
+
+                // Reveal Images on Scroll
+                gsap.utils.toArray(".reveal-trigger").forEach(trigger => {
+                    let img = trigger.querySelector(".reveal-img");
+                    ScrollTrigger.create({
+                        trigger: trigger,
+                        start: "top 75%",
+                        onEnter: () => img.classList.add("active")
+                    });
+                });
+
+                // Reveal Text
+                gsap.utils.toArray(".reveal-text").forEach(text => {
+                    gsap.to(text, {
+                        scrollTrigger: {
+                            trigger: text,
+                            start: "top 80%"
+                        },
+                        y: 0,
+                        opacity: 1,
+                        duration: 1,
+                        ease: "power3.out"
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
